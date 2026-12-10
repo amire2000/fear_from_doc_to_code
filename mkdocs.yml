@@ -1,0 +1,46 @@
+site_name: Paper to PyTorch — Build the FEAR Tracker
+site_description: Learn to read a visual-tracking paper and implement its ideas in PyTorch.
+theme:
+  name: material
+  icon:
+    logo: material/crosshairs-gps
+  favicon: assets/favicon.svg
+  features:
+    - content.code.copy
+extra_javascript:
+  - javascripts/quiz.js
+  - javascripts/mermaid.mjs
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+extra_css:
+  - stylesheets/quiz.css
+  - stylesheets/mermaid.css
+  - stylesheets/course.css
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.snippets:
+      base_path:
+        - .
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Home: index.md
+  - Roadmap: roadmap.md
+  - Syllabus: syllabus.md
+  - PyTorch foundation:
+      - "Module 0: PyTorch foundations": modules/00-foundations/index.md
+  - Paper literacy:
+      - "Module 1: Read the paper": modules/01-paper/index.md
+      - "Module 2: Architecture to specification": modules/02-spec/index.md
+  - Model implementation:
+      - "Module 3: Build the forward pass": modules/03-forward-pass/index.md
+      - "Module 4: Targets, losses, and training": modules/04-training/index.md
+  - Tracker capstone:
+      - "Module 5: Track across frames": modules/05-tracker/index.md
+      - "Module 6: Audit paper and code": modules/06-audit/index.md

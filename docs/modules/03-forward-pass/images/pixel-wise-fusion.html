@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel-wise fusion</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif&amp;display=swap">
+  <style>
+    html { color-scheme: light; }
+    body { margin: 0; background: #f5f5f5; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 680px; min-width: 680px; }
+    text { fill: #2d3142; }
+    .title { font: 28px "Instrument Serif", Georgia, serif; }
+    .name { font: 600 12px Geist, system-ui, sans-serif; }
+    .detail { font: 9px "Geist Mono", ui-monospace, monospace; fill: #4f5d75; }
+    .label { font: 500 8px "Geist Mono", ui-monospace, monospace; fill: #4f5d75; }
+    .input { fill: #e4e6e8; }
+    .operation { fill: #fff; }
+    .focal { fill: #f1e7e4; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { width: 100%; min-width: 0; max-width: 680px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="diagram-container" role="region" aria-label="Pixel-wise fusion diagram" tabindex="0">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 508" role="img"
+         aria-labelledby="pixel-wise-fusion-title pixel-wise-fusion-desc">
+      <title id="pixel-wise-fusion-title">Pixel-wise fusion</title>
+      <desc id="pixel-wise-fusion-desc">Template rows multiply a flattened view of the encoded search features to produce correlations, which return to the search grid and join the original encoded search map before channel mixing.</desc>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L8,3 L0,6 Z" fill="#4f5d75"/>
+        </marker>
+      </defs>
+      <rect width="680" height="508" fill="#f5f5f5"/>
+      <text x="40" y="60" class="title">Pixel-wise fusion</text>
+      <g fill="none" stroke="#4f5d75" stroke-width="1.2">
+        <line x1="176" y1="144" x2="176" y2="184" marker-end="url(#arrow)"/>
+        <path d="M460,144 V156 Q460,164 452,164 H228 Q220,164 220,172 V184" marker-end="url(#arrow)"/>
+        <line x1="176" y1="232" x2="176" y2="260" marker-end="url(#arrow)"/>
+        <line x1="176" y1="308" x2="176" y2="336" marker-end="url(#arrow)"/>
+        <path d="M548,144 V308 Q548,316 540,316 H248 Q240,316 240,324 V336" marker-end="url(#arrow)"/>
+        <line x1="176" y1="388" x2="176" y2="416" marker-end="url(#arrow)"/>
+      </g>
+      <g text-anchor="middle">
+        <rect x="304" y="144" width="104" height="12" fill="#f5f5f5"/>
+        <text x="356" y="153" class="label">FLATTEN VIEW</text>
+        <rect x="416" y="296" width="96" height="12" fill="#f5f5f5"/>
+        <text x="464" y="305" class="label">KEEP GRID</text>
+
+        <rect x="40" y="88" width="272" height="56" rx="6" class="input" stroke="#5a6580"/>
+        <text x="176" y="111" class="name">Template rows</text>
+        <text x="176" y="128" class="detail">B × 64 × C</text>
+
+        <rect x="368" y="88" width="272" height="56" rx="6" class="input" stroke="#5a6580"/>
+        <text x="504" y="111" class="name">Encoded search map</text>
+        <text x="504" y="128" class="detail">B × C × 16 × 16</text>
+
+        <rect x="40" y="184" width="272" height="48" rx="6" class="focal" stroke="#bf4520"/>
+        <text x="176" y="204" class="name">Batched matrix multiply</text>
+        <text x="176" y="221" class="detail">Search view B × C × 256 → result B × 64 × 256</text>
+
+        <rect x="40" y="260" width="272" height="48" rx="6" class="operation" stroke="#2d3142"/>
+        <text x="176" y="280" class="name">Restore correlation grid</text>
+        <text x="176" y="297" class="detail">B × 64 × 16 × 16</text>
+
+        <rect x="40" y="336" width="272" height="52" rx="6" class="operation" stroke="#2d3142"/>
+        <text x="176" y="358" class="name">Concatenate channels</text>
+        <text x="176" y="375" class="detail">B × (C + 64) × 16 × 16</text>
+
+        <rect x="40" y="416" width="272" height="52" rx="6" class="operation" stroke="#2d3142"/>
+        <text x="176" y="438" class="name">Mix channels</text>
+        <text x="176" y="455" class="detail">B × C × 16 × 16</text>
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

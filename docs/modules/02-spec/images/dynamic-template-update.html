@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FEAR dynamic template update</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif&amp;display=swap">
+  <style>
+    html { color-scheme: light; }
+    body { margin: 0; background: #f5f5f5; color: #2d3142; font: 14px Geist, system-ui, sans-serif; }
+    main { max-width: 1200px; margin-inline: auto; }
+    fieldset { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0; padding: 4px 12px 8px; border: 0; }
+    legend { padding: 4px 0 0; font-weight: 600; }
+    label { display: inline-flex; align-items: center; gap: 4px; }
+    input { margin: 0; accent-color: #bf4520; }
+    .diagram-container { width: 100%; max-height: min(560px, calc(100dvh - 64px)); overflow: auto; }
+    :focus-visible { outline: 2px solid #2e5aa8; outline-offset: -2px; }
+    svg { display: block; width: 780px; min-width: 780px; }
+    main:has(#zoom-fit:checked) svg { width: min(100%, 780px); min-width: 0; }
+    main:has(#zoom-150:checked) svg { width: 1170px; }
+    main:has(#zoom-200:checked) svg { width: 1560px; }
+    text { fill: #2d3142; }
+    .title { font: 28px "Instrument Serif", Georgia, serif; }
+    .node-title { font: 600 12px Geist, system-ui, sans-serif; }
+    .tensor, .annotation { font: 9px "Geist Mono", ui-monospace, monospace; fill: #4f5d75; }
+    .annotation { font-size: 10px; }
+    .panel-title { font: 600 14px Geist, system-ui, sans-serif; }
+    .route-label { font: 500 8px "Geist Mono", ui-monospace, monospace; fill: #4f5d75; }
+    @media print {
+      fieldset { display: none; }
+      .diagram-container { max-height: none; overflow: visible; }
+      main svg { width: 100% !important; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <fieldset aria-controls="diagram-viewport">
+      <legend>Diagram zoom</legend>
+      <label><input type="radio" name="zoom" id="zoom-fit"> Fit</label>
+      <label><input type="radio" name="zoom" id="zoom-100" checked> 100%</label>
+      <label><input type="radio" name="zoom" id="zoom-150"> 150%</label>
+      <label><input type="radio" name="zoom" id="zoom-200"> 200%</label>
+    </fieldset>
+    <div id="diagram-viewport" class="diagram-container" role="region" aria-label="Scrollable dynamic template diagram" tabindex="0">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 544" role="img"
+           aria-labelledby="dynamic-template-update-title dynamic-template-update-desc">
+        <title id="dynamic-template-update-title">FEAR dynamic template update</title>
+        <desc id="dynamic-template-update-desc">FEAR predicts boxes for a group of frames, scores each frame, and refreshes the dynamic template using the box from the highest-scoring frame. One frame score comes from the cosine similarity between a confidence-weighted average of search features and an average of the blended template features.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L8,3 L0,6 Z" fill="#4f5d75"/>
+          </marker>
+        </defs>
+        <rect width="780" height="544" fill="#f5f5f5"/>
+        <text x="32" y="43" class="title">How FEAR updates the dynamic template</text>
+
+        <text x="32" y="77" class="panel-title">A. Dynamic template update · one group of frames</text>
+        <line x1="32" y1="88" x2="748" y2="88" stroke="#bfc0c0"/>
+
+        <g fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)">
+          <line x1="176" y1="148" x2="208" y2="148"/>
+          <line x1="368" y1="148" x2="400" y2="148"/>
+          <line x1="544" y1="148" x2="576" y2="148"/>
+          <path d="M662,196 V220 Q662,228 654,228 H112 Q104,228 104,220 V196" stroke-dasharray="5 4"/>
+        </g>
+        <rect x="336" y="204" width="88" height="16" fill="#f5f5f5"/>
+        <text x="380" y="215" text-anchor="middle" class="route-label">NEXT GROUP</text>
+
+        <g text-anchor="middle">
+          <rect x="32" y="100" width="144" height="96" rx="6" fill="#fff" stroke="#2d3142"/>
+          <text x="104" y="131" class="node-title">Track each frame</text>
+          <text x="104" y="152" class="tensor">Blend both templates</text>
+          <text x="104" y="167" class="tensor">Predict a box per frame</text>
+
+          <rect x="208" y="100" width="160" height="96" rx="6" fill="#fff" stroke="#2d3142"/>
+          <text x="288" y="124" class="node-title">Score each frame</text>
+          <text x="288" y="143" class="tensor">Use the module below</text>
+          <text x="288" y="163" class="tensor">A: 0.7   B: 0.9   C: 0.5</text>
+          <text x="288" y="179" class="tensor">Example candidates</text>
+
+          <rect x="400" y="100" width="144" height="96" rx="6" fill="#f1e7e4" stroke="#bf4520"/>
+          <text x="472" y="131" class="node-title">Pick the best frame</text>
+          <text x="472" y="152" class="tensor">B has the highest score</text>
+          <text x="472" y="167" class="tensor">Use its predicted box</text>
+
+          <rect x="576" y="100" width="172" height="96" rx="6" fill="#fff" stroke="#2d3142"/>
+          <text x="662" y="131" class="node-title">Refresh the template</text>
+          <text x="662" y="152" class="tensor">Crop frame B at its box</text>
+          <text x="662" y="167" class="tensor">Encode and save as dynamic</text>
+        </g>
+
+        <text x="32" y="267" class="panel-title">B. Similarity module · one score for one frame</text>
+        <line x1="32" y1="280" x2="748" y2="280" stroke="#bfc0c0"/>
+
+        <g fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)">
+          <path d="M192,322 H228 Q236,322 236,330 V338 Q236,346 244,346 H288"/>
+          <path d="M192,398 H244 Q252,398 252,390 V382 Q252,374 260,374 H288"/>
+          <line x1="192" y1="474" x2="288" y2="474"/>
+          <path d="M488,360 H516 Q524,360 524,368 V387 Q524,395 532,395 H584"/>
+          <path d="M488,474 H536 Q544,474 544,466 V429 Q544,421 552,421 H584"/>
+        </g>
+
+        <g text-anchor="middle">
+          <rect x="32" y="294" width="160" height="56" rx="6" fill="#e4e6e8" stroke="#5a6580"/>
+          <text x="112" y="318" class="node-title">Search features</text>
+          <text x="112" y="335" class="tensor">C × 16 × 16</text>
+
+          <rect x="32" y="370" width="160" height="56" rx="6" fill="#e4e6e8" stroke="#5a6580"/>
+          <text x="112" y="394" class="node-title">Classification scores</text>
+          <text x="112" y="411" class="tensor">1 × 16 × 16 · one per cell</text>
+
+          <rect x="32" y="446" width="160" height="56" rx="6" fill="#e4e6e8" stroke="#5a6580"/>
+          <text x="112" y="470" class="node-title">Blended template</text>
+          <text x="112" y="487" class="tensor">C × 8 × 8</text>
+
+          <rect x="288" y="318" width="200" height="84" rx="6" fill="#fff" stroke="#2d3142"/>
+          <text x="388" y="346" class="node-title">Weighted average</text>
+          <text x="388" y="365" class="tensor">High-score cells count more</text>
+          <text x="388" y="383" class="tensor">Search vector · C numbers</text>
+
+          <rect x="288" y="442" width="200" height="64" rx="6" fill="#fff" stroke="#2d3142"/>
+          <text x="388" y="464" class="node-title">Average all cells equally</text>
+          <text x="388" y="485" class="tensor">Template vector · C numbers</text>
+
+          <rect x="584" y="368" width="164" height="80" rx="6" fill="#f1e7e4" stroke="#bf4520"/>
+          <text x="666" y="397" class="node-title">Cosine similarity</text>
+          <text x="666" y="415" class="tensor">Compare vector directions</text>
+          <text x="666" y="431" class="tensor">One score for this frame</text>
+        </g>
+        <text x="32" y="529" class="annotation">C is the feature channel count. Shapes show one crop at a time.</text>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>

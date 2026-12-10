@@ -1,0 +1,13 @@
+[project]
+name = "paper-to-pytorch-fear"
+version = "0.1.0"
+description = "A course for reading the FEAR tracker paper and implementing it in PyTorch"
+requires-python = ">=3.11"
+dependencies = [
+    "mkdocs>=1.6.1",
+    "mkdocs-material>=9.7.7",
+    "numpy>=1.24",
+    "opencv-python-headless>=4.8",
+    "torch>=2.2",
+    "torchvision>=0.17",
+]

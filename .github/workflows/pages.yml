@@ -1,0 +1,50 @@
+name: Deploy course site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: latest-known
+          require-checksums: true
+      - uses: actions/configure-pages@v5
+      - name: Build MkDocs site
+        run: |
+          uv export --locked --no-emit-project \
+            --prune torch --prune torchvision --prune numpy --prune opencv-python-headless \
+            --output-file "$RUNNER_TEMP/mkdocs-requirements.txt"
+          uv venv --python 3.11 "$RUNNER_TEMP/mkdocs-venv"
+          uv pip sync --python "$RUNNER_TEMP/mkdocs-venv/bin/python" "$RUNNER_TEMP/mkdocs-requirements.txt"
+          "$RUNNER_TEMP/mkdocs-venv/bin/python" -m mkdocs build --strict
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -1,5 +1,6 @@
 site_name: Paper to PyTorch — Build the FEAR Tracker
 site_description: Learn to read a visual-tracking paper and implement its ideas in PyTorch.
+site_url: https://amire2000.github.io/fear_from_doc_to_code/
 theme:
   name: material
   icon:
